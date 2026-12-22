@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Velta · Fisioterapia para atletas amadores em Itapema/SC</title>
-<meta name="description" content="Velta Centro de Treinamento e Reabilitação, em Meia Praia, Itapema/SC. Fisioterapia ortopédica, reabilitação de lesões, pós-operatório, prevenção e performance para atletas amadores. Há 7 anos cuidando de atletas, com mais de 10 mil atendimentos.">
+<meta name="description" content="Velta Centro de Treinamento e Reabilitação, em Meia Praia, Itapema/SC. Fisioterapia ortopédica, reabilitação de lesões, pós-operatório, prevenção e performance para atletas amadores. Há 8 anos cuidando de atletas, com mais de 10 mil atendimentos.">
 <meta name="theme-color" content="#1E4850">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -424,14 +424,14 @@ dialog .fechar{position:fixed;top:16px;right:16px;width:48px;height:48px;border-
     <div class="hero-foto rv d2">
       <div class="moldura"><img id="hero-img" src="assets/fotos/agilidade.jpg" alt="Fisioterapeuta do Velta acompanhando um atleta em exercício de salto na área de treino" fetchpriority="high"></div>
       <div class="selo-gira" aria-hidden="true">
-        <svg class="texto" viewBox="0 0 150 150"><defs><path id="circ" d="M75 75 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"/></defs><text textLength="350" lengthAdjust="spacing"><textPath href="#circ" textLength="350" lengthAdjust="spacing">7 anos · Itapema · 7 anos · Itapema ·</textPath></text></svg>
+        <svg class="texto" viewBox="0 0 150 150"><defs><path id="circ" d="M75 75 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"/></defs><text textLength="350" lengthAdjust="spacing"><textPath id="selo-txt" href="#circ" textLength="350" lengthAdjust="spacing">8 anos · Itapema · 8 anos · Itapema ·</textPath></text></svg>
         <svg class="miolo" viewBox="-110 -110 220 220"><use href="#star"/></svg>
       </div>
     </div>
   </div>
   <div class="wrap">
     <ul class="contadores" id="contadores">
-      <li><strong><span data-ate="7" style="display:inline;font-size:inherit;color:inherit;margin:0;line-height:inherit">7</span> anos</strong><span>cuidando de atletas em Itapema</span></li>
+      <li><strong><span id="anos" data-ate="8" style="display:inline;font-size:inherit;color:inherit;margin:0;line-height:inherit">8</span> anos</strong><span>cuidando de atletas em Itapema</span></li>
       <li><strong><small>+</small><span data-ate="10" style="display:inline;font-size:inherit;color:inherit;margin:0;line-height:inherit">10</span> mil</strong><span>atendimentos realizados</span></li>
       <li><strong>6h<small>–</small>20h</strong><span>de segunda a sexta</span></li>
     </ul>
@@ -760,6 +760,11 @@ dialog .fechar{position:fixed;top:16px;right:16px;width:48px;height:48px;border-
   const insta = "https://www.instagram.com/" + DADOS.instagram + "/";
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll(".js-whats").forEach((a) => a.href = whatsUrl);
+
+  /* Anos de Velta: 8 em 2026 e 2027, e sobe sozinho a partir de 2028 */
+  const anos = Math.max(8, new Date().getFullYear() - 2019);
+  $("anos").dataset.ate = anos; $("anos").textContent = anos;
+  $("selo-txt").textContent = `${anos} anos · Itapema · ${anos} anos · Itapema ·`;
 
   /* Aberto agora? (horário de Brasília) */
   try {
